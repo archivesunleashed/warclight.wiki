@@ -50,3 +50,11 @@ rails s
 ```
 
 By default, the ArcLight application will be accessible at <http://localhost:3000/>. The server can be stopped by pressing <kbd>CTRL</kbd>+<kbd>c</kbd>
+
+## Upgrade your WarcLight
+
+To upgrade your WarcLight application when a new version of Warclight is released:
+
+```
+rails generate warclight:update
+```
