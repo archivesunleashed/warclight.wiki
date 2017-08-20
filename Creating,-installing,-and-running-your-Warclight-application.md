@@ -1,4 +1,4 @@
-## Getting started: creating a new WarcLight app
+## Getting started: creating a new Warclight app
 
 [See also](https://github.com/sul-dlss/arclight/wiki/Creating,-installing,-and-running-your-ArcLight-application)
 
