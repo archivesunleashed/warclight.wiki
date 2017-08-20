@@ -18,3 +18,4 @@ Records may contain `/` in the Solr `id` field. Apache does not enable url encod
     PassengerAllowEncodedSlashes On
   </Directory>
 </VirtualHost>
+```
