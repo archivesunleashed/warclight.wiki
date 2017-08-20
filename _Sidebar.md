@@ -1,4 +1,4 @@
-![](https://github.com/archivesunleashed/warclight/blob/master/app/assets/images/blacklight/logo.png)
+# Warclight
 
 ## Getting started
 * [README](https://github.com/archivesunleashed/warclight/blob/master/README.md)
