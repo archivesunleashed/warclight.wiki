@@ -56,5 +56,6 @@ By default, the Warclight application will be accessible at <http://localhost:30
 To upgrade your Warclight application when a new version of Warclight is released:
 
 ```
+bundle update
 rails generate warclight:update
 ```
