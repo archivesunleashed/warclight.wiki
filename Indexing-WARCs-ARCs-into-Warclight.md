@@ -301,3 +301,13 @@ WARCIndexer#content_types(#=835, time=126186.53ms, avg=0.01#/ms 151.12ms/#, 97.2
   WARCIndexer#content_type_served=application/x-shockwave-flash(#=1, time=4.83ms, avg=0.21#/ms 4.83ms/#, 0.00%)
  0.18%)
 ```
+
+## Parallel indexing
+
+If you do not have the ability to take advantages of the Hadoop functionality in webarchive-discovery, you use [GNU Parallel](https://www.gnu.org/software/parallel/) to batch index. Using the example from above, the command would look like this:
+
+```
+$ find /path/to/WomensMarch/warcs -iname "*.gz" -type f | parallel --jobs 24 --gnu "java -Xmx6g -Djava.io.tmpdir=/mnt/tmp -jar /path/to/warc-indexer.jar -i 'Web Archives for Historical Research' -n 'WomensMarch' -u '54321' -s http://localhost:8983/solr/blacklight-core {}"
+```
+
+Depending on your Solr setup, you might want to use the `-d` disable-commit option. That open up a new searcher for every WARC processes, which could be many per minute. If you do use this option, may sure to run `curl "http://mysolrcloud:8983/solr/update?commit=true&openSearcher=true"` at the end of a job. For more information, see [this](https://github.com/ukwa/webarchive-discovery/issues/130) webarchive-discovery GitHub issue.
