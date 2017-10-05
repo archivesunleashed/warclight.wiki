@@ -1,6 +1,6 @@
 ## Introduction
 
-Now that you have your [WarcLight application up and running](https://github.com/archivesunleashed/warclight/wiki/Creating,-installing,-and-running-your-WarcLight-application), we need to index data into it.
+Now that you have your [Warclight application up and running](https://github.com/archivesunleashed/warclight/wiki/Creating,-installing,-and-running-your-WarcLight-application), we need to index data into it.
 
 ## Requirements
 
