@@ -18,6 +18,12 @@ $ java  -jar /path/to/warc-indexer.jar -i "Web Archives for Historical Research"
 
 **Note**: If you are indexing a large number of WARCs/ARCs and need a different `tmp` path than `/tmp` you can set that with `-Djava.io.tmpdir=/tmp`.
 
+You can also make use of a configuration file with webarchive-discovery. We have an [example](https://github.com/archivesunleashed/warclight/blob/master/solr/warclight_warc-indexer.conf) available in the repo.
+
+```
+$ java -Djava.io.tmpdir=/tmp -jar .internal_test_gem/tmp/warc-indexer.jar -c warclight_warc-indexer.conf -i "York University Libraries" -n "Test Collection" -u "12345" -s http://localhost:8983/solr/warclight /path/to/warcs/*.gz
+```
+
 The output should look like:
 
 ```
