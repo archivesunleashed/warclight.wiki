@@ -2,7 +2,7 @@
 
 [See also](https://github.com/sul-dlss/arclight/wiki/Creating,-installing,-and-running-your-ArcLight-application)
 
-Note: Setting up a development environment for Warclight is outside the scope of this document. Checkout [https://gorails.com/setup](https://gorails.com/setup) for help in installing Ruby, Git, and Rails.
+Note: Setting up a development and production environment for Warclight is outside the scope of this document. Checkout [https://gorails.com/setup](https://gorails.com/setup) for help in installing Ruby, Git, and Rails.
 
 To create your Warclight application, you can start by running the Warclight generator:
 
