@@ -4,7 +4,7 @@ Now that you have your [Warclight application up and running](https://github.com
 
 ## Requirements
 
-You'll need Java 8 to run [webarchive-discovery](https://github.com/ukwa/webarchive-discovery). You can compile it from source (`mvn clean install`) or use the pre-compiled jar available [here](http://alpha.library.yorku.ca/warc-indexer-3.0.0-SNAPSHOT-jar-with-dependencies.jar). The pre-compiled jar used the Web Archives for Historical Research fork of the project that allows for three extra fields to be indexed; `institution`, `collection_name`, and `collection_number`. We hope to get this functionality into [webarchive-discovery](https://github.com/ukwa/webarchive-discovery).
+You'll need Java 8 to run [webarchive-discovery](https://github.com/ukwa/webarchive-discovery). You can compile it from source (`mvn clean install`) or use the pre-compiled jar available [here](http://alpha.library.yorku.ca/warc-indexer-3.0.0-SNAPSHOT-jar-with-dependencies.jar).
 
 You'll also need a directory or directories of WARCs/ARCs.
 
@@ -310,10 +310,16 @@ WARCIndexer#content_types(#=835, time=126186.53ms, avg=0.01#/ms 151.12ms/#, 97.2
 
 ## Parallel indexing
 
-If you do not have the ability to take advantages of the Hadoop functionality in webarchive-discovery, you use [GNU Parallel](https://www.gnu.org/software/parallel/) to batch index. Using the example from above, the command would look like this:
+If you do not have the ability to take advantage of the Hadoop functionality with webarchive-discovery, you use [GNU Parallel](https://www.gnu.org/software/parallel/) or [`xargs`](http://man7.org/linux/man-pages/man1/xargs.1.html) to batch index. Using the example from above, the command would look like this:
 
+`parallel` (24 jobs):
 ```
 $ time find /data/401/3490/warcs -iname "*.gz" -type f | parallel --jobs 24 --gnu "java -Xmx5g -Djava.io.tmpdir=/mnt/tmp -jar /home/ubuntu/warc-indexer.jar -d -c /home/ubuntu/warclight.conf  -i 'University of Alberta Libraries' -n 'Idle No More' -u '3490' -s http://192.168.32.35:8983/solr/ualberta {} > $(basename {})-24-05.log"
 ```
 
-Depending on your Solr setup, you might want to use the `-d` disable-commit option. That open up a new searcher for every WARC processes, which could be many per minute. If you do use this option, may sure to run `curl "http://mysolrcloud:8983/solr/update?commit=true&openSearcher=true"` at the end of a job. For more information, see [this](https://github.com/ukwa/webarchive-discovery/issues/130) webarchive-discovery GitHub issue.
+`xargs` (44 jobs):
+```
+$ time (find /tuna1/scratch/nruest/geocities/warcs -iname "*.gz" -type f -print0 | xargs -0 -P 44 -n 1 -I {} bash -c 'java -Xmx2g -Djava.io.tmpdir=/tuna1/scratch/nruest/tmp -jar /home/ruestn/warc-indexer.jar -d -c /home/ruestn/warclight_annotation.conf http://192.168.32.35:8983/solr/geocities "{}" > /tuna1/scratch/nruest/logs/$(basename {}).log' );
+```
+
+Depending on your Solr setup, you might want to use the `-d` disable-commit option. That open up a new searcher for every WARC processes, which could be many per minute. If you do use this option, make sure to run `curl "http://mysolrcloud:8983/solr/update?commit=true&openSearcher=true"` at the end of a job to force a commit. For more information, see [this](https://github.com/ukwa/webarchive-discovery/issues/130) webarchive-discovery GitHub issue.
