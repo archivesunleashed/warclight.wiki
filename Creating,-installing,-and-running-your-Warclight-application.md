@@ -8,7 +8,7 @@ To create your Warclight application, you can start by running the Warclight gen
 
 ```bash
 # switch out "my-app" for the location you want to install the application to
-rails new my-app -m https://raw.githubusercontent.com/archivesunleashed/warclight/master/template.rb
+rails new my-app -m https://raw.githubusercontent.com/archivesunleashed/warclight/main/template.rb
 ```
 This will create a new Warclight application in a directory `my-app` and it takes a few minutes.
 
