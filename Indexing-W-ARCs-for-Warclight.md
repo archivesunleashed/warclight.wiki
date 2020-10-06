@@ -6,17 +6,17 @@ Now that you have your [Warclight application up and running](https://github.com
 
 You'll need Java 8 to run [webarchive-discovery](https://github.com/ukwa/webarchive-discovery). You can compile it from source (`mvn clean install`) or use the pre-compiled jar available [here](http://alpha.library.yorku.ca/warc-indexer-3.0.0-SNAPSHOT-jar-with-dependencies.jar).
 
-You'll also need a directory or directories of WARCs/ARCs.
+You'll also need a directory or directories of W/ARCs.
 
 ## Indexing
 
-You can point [webarchive-discovery](https://github.com/ukwa/webarchive-discovery) at a directory of WARCs/ARCs. Let's use the example of the #WomensMarch crawl. The `-i`, `-n`, and `-u` options are for `institution`, `collection_name`, and `collection_number`.
+You can point [webarchive-discovery](https://github.com/ukwa/webarchive-discovery) at a directory of W/ARCs. Let's use the example of the #WomensMarch crawl. The `-i`, `-n`, and `-u` options are for `institution`, `collection_name`, and `collection_number`.
 
 ```
 $ java  -jar /path/to/warc-indexer.jar -i "Web Archives for Historical Research" -n "#WomensMarch" -u "54321" -s http://localhost:8983/solr/blacklight-core /path/to/WomensMarch/warcs/*.gz
 ```
 
-**Note**: If you are indexing a large number of WARCs/ARCs and need a different `tmp` path than `/tmp` you can set that with `-Djava.io.tmpdir=/tmp`.
+**Note**: If you are indexing a large number of W/ARCs and need a different `tmp` path than `/tmp` you can set that with `-Djava.io.tmpdir=/tmp`.
 
 You can also make use of a configuration file with webarchive-discovery. We have an [example](https://github.com/archivesunleashed/warclight/blob/master/solr/warclight_warc-indexer.conf) available in the repo.
 
